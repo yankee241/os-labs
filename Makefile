@@ -1,9 +1,9 @@
-.PHONY: all clean
+obj-m += tsulab.o
 
-all: server
+PWD := $(CURDIR)
 
-server: server.cpp
-	g++ -std=c++17 -Wall -Wextra -pedantic -O2 -o server server.cpp
+all:
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
 
 clean:
-	rm -f server
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
